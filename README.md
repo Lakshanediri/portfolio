@@ -81,7 +81,10 @@ jaspr build --dart-define=SITE_BASE=/portfolio/
 ```
 
 `.github/workflows/deploy.yml` does exactly that on every push to `main` and
-deploys `build/jaspr/` with `actions/deploy-pages`. `SITE_BASE` only changes the
+deploys `build/jaspr/` with `actions/deploy-pages`. The workflow pins the Dart
+SDK to 3.13.7 on purpose: `jaspr_builder` 0.23 resolves analyzer 12, and
+`build_web_compilers` needs analyzer 13 on Dart 3.14, so the two cannot be
+solved together there. Move the pin once Jaspr ships a 3.14-compatible release. `SITE_BASE` only changes the
 `<base href>` in the pre-rendered HTML (it defaults to `/` for local builds and
 root-domain hosts); every asset is referenced relatively, so no other path
 needs rewriting.
