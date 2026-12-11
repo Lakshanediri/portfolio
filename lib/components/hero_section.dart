@@ -6,7 +6,14 @@ import 'matrix_rain.dart';
 class HeroSection extends StatelessComponent {
   const HeroSection({super.key});
 
-  static const _chips = ['Flutter', 'Dart', 'Android', 'Kotlin', 'Java', 'Supabase'];
+  static const _chips = [
+    'TypeScript',
+    'React',
+    'Node.js',
+    'Express',
+    'MongoDB',
+    'Flutter',
+  ];
   static const _github = 'https://github.com/Lakshanediri';
 
   @override
@@ -27,13 +34,13 @@ class HeroSection extends StatelessComponent {
           div(classes: 'hero-kicker', [
             span(classes: 'status', [
               span(classes: 'pulse', []),
-              .text('Open to new opportunities'),
+              .text('Open to SE roles & internships'),
             ]),
-            span(classes: 'mono', [.text('Flutter · Android engineer')]),
+            span(classes: 'mono', [.text('Full-Stack · Mobile · Backend')]),
           ]),
           h1([
-            span(classes: 'line', [.text('Mobile')]),
-            span(classes: 'line grad', [.text('Application')]),
+            span(classes: 'line', [.text('Full-Stack')]),
+            span(classes: 'line grad', [.text('Software')]),
             span(classes: 'line', [
               .text('Engineer'),
               span(classes: 'dot', [.text('.')]),
@@ -41,20 +48,18 @@ class HeroSection extends StatelessComponent {
           ]),
           p(classes: 'hero-lead', [
             .text(
-              'Mobile application engineer focused on building reliable, '
-              'user-friendly ',
+              'Software engineering undergraduate focused on building scalable ',
             ),
-            strong([.text('Android and Flutter')]),
+            strong([.text('full-stack web and mobile applications')]),
             .text(
-              ' products. Currently completing a BSc in Software Engineering at '
-              'the Open University of Sri Lanka, with hands-on experience across '
-              'native Android development, Supabase-backed apps and '
-              'sensor-driven features.',
+              '. Experienced in TypeScript, React, Node.js, Express, MongoDB and '
+              'Python, alongside relational databases, native Android and '
+              'Flutter development.',
             ),
           ]),
           div(classes: 'hero-stats', [
-            _stat(value: '03', unit: '', label: 'Projects in build'),
-            _stat(value: '05', unit: '+', label: 'Languages used'),
+            _stat(value: '04', unit: '', label: 'Projects built'),
+            _stat(value: '100', unit: '+', label: 'DSA problems'),
             _stat(value: '2028', unit: '', label: 'BSc SE expected'),
           ]),
           div(classes: 'hero-actions', [
@@ -115,56 +120,57 @@ class HeroSection extends StatelessComponent {
           div(classes: 'app-viewport', [
             _buildHome(),
             _buildDetail(
-              id: 'procut',
-              icon: 'i-clock',
-              eyebrow: 'Android · Java · University',
-              title: 'ProCutNation',
+              id: 'campus',
+              icon: 'i-layers',
+              eyebrow: 'MERN · TypeScript · Full-stack',
+              title: 'CampusMatrix 2.0',
               summary:
-                  'A native Android productivity app that turns deep work into a '
-                  'game — Pomodoro timers, light-sensor nudges and quiet study '
-                  'spots nearby.',
+                  'A full-stack campus platform: a React + TypeScript client, an '
+                  'Express REST API and MongoDB data models, with role-based '
+                  'dashboards for students, staff and admins.',
               points: const [
-                'Pomodoro timer that pauses when a notification arrives or the phone is picked up',
-                'XP, levels and a dino-pet store to keep the streak alive',
-                'Google Maps to surface quiet study spots nearby',
+                'JWT authentication with role-based access for students, staff and admins',
+                'REST API and MongoDB schemas for courses, resources and file uploads',
+                'Analytics dashboard with aggregated usage data, search and filters',
               ],
-              stack: const ['Java', 'Android', 'Sensors', 'Maps'],
-              arch: const ['Android UI', 'Sensors', 'Local store'],
+              stack: const ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB'],
+              arch: const ['React UI', 'REST API', 'MongoDB'],
               link: _github,
             ),
             _buildDetail(
               id: 'pitch',
               icon: 'i-chart',
-              eyebrow: 'Flutter · Supabase · Building',
+              eyebrow: 'Flutter · Supabase Postgres · Building',
               title: 'Pitch Finder',
               summary:
-                  'A cross-platform app for finding pitches nearby, with '
-                  'real-time listings on Supabase and a clean Material 3 '
-                  'interface.',
+                  'A cross-platform app for finding pitches nearby, powered by a '
+                  'Supabase Postgres schema with geospatial indexing and offline '
+                  'caching.',
               points: const [
-                'Supabase auth and real-time data with offline-friendly reads',
-                'Location-aware listings sorted by distance with an H3 grid',
-                'Material 3 interface built end-to-end in Flutter',
+                'Normalised Postgres schema with row-level security for listings',
+                'H3 grid indexing to query nearby pitches efficiently',
+                'Offline-friendly caching and real-time updates in Flutter',
               ],
-              stack: const ['Flutter', 'Dart', 'Supabase', 'H3'],
-              arch: const ['Flutter', 'Supabase', 'Postgres'],
+              stack: const ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'H3'],
+              arch: const ['Flutter app', 'Supabase API', 'Postgres'],
               link: _github,
             ),
             _buildDetail(
-              id: 'chess',
-              icon: 'i-star',
-              eyebrow: 'Godot · GDScript · Building',
-              title: 'Chess Night',
+              id: 'procut',
+              icon: 'i-clock',
+              eyebrow: 'Native Android · Java · Sensors',
+              title: 'ProCutNation',
               summary:
-                  'A real-time multiplayer chess game built with the Godot '
-                  'engine — board logic, turn sync and matchmaking practice.',
+                  'A native Android productivity app that turns deep work into a '
+                  'game — Pomodoro timers, hardware sensor integration and quiet '
+                  'study spots nearby.',
               points: const [
-                'Board rules and move validation written in GDScript',
-                'Real-time multiplayer turn sync between two players',
-                'Practice project for game state, UI and networking',
+                'Light-sensor and lifecycle-aware listeners that pause focus sessions',
+                'Background state management for timers, notifications and streaks',
+                'Google Maps API integration for nearby study spots',
               ],
-              stack: const ['Godot', 'GDScript', 'Multiplayer'],
-              arch: const ['Godot', 'ENet', 'Match server'],
+              stack: const ['Java', 'Android SDK', 'Sensors', 'Google Maps'],
+              arch: const ['Android UI', 'Services', 'Local store'],
               link: _github,
             ),
           ]),
@@ -196,18 +202,18 @@ class HeroSection extends StatelessComponent {
         ]),
         span(classes: 'row', [
           span(classes: 'i i-check', []),
-          .text('Pitch Finder · Flutter'),
+          .text('CampusMatrix 2.0 · MERN'),
         ]),
         span(classes: 'row', [
           span(classes: 'i i-check', []),
-          .text('Supabase auth & data'),
+          .text('React + Express API'),
         ]),
       ]),
       div(classes: 'float-card float-metric', [
-        span(classes: 'fc-label', [.text('ProCutNation')]),
+        span(classes: 'fc-label', [.text('CampusMatrix')]),
         span(classes: 'fc-value', [
-          .text('25 '),
-          small([.text('MIN FOCUS')]),
+          .text('12 '),
+          small([.text('REST APIS')]),
         ]),
         span(
           classes: 'bars',
@@ -227,23 +233,23 @@ class HeroSection extends StatelessComponent {
       div(classes: 'home-head', [
         img(
           src: 'images/profile.jpg',
-          alt: 'Lakshan Edirisinghe working on a mobile app',
+          alt: 'Lakshan Edirisinghe, software engineer',
           classes: 'home-photo',
         ),
         span(classes: 'home-shade', attributes: {'aria-hidden': 'true'}, const []),
         div(classes: 'home-head-copy', [
           span(classes: 'home-status', [
             span(classes: 'pulse', []),
-            .text('Open to work'),
+            .text('Open to SE roles'),
           ]),
           strong([.text('Lakshan Edirisinghe')]),
-          span(classes: 'home-role', [.text('Mobile application engineer')]),
+          span(classes: 'home-role', [.text('Software Engineer')]),
         ]),
       ]),
       div(classes: 'home-body', [
         div(classes: 'home-stats', [
-          _appStat('03', 'Projects'),
-          _appStat('05', 'Stacks'),
+          _appStat('04', 'Projects'),
+          _appStat('100+', 'DSA'),
           _appStat('2028', 'BSc SE'),
         ]),
         div(classes: 'home-block', [
@@ -251,9 +257,9 @@ class HeroSection extends StatelessComponent {
             span([.text('Projects')]),
             span(classes: 'home-label-hint', [.text('Tap to open')]),
           ]),
-          _projectRow('procut', 'ProCutNation', 'Android · Java', 'i-clock'),
+          _projectRow('campus', 'CampusMatrix 2.0', 'MERN · TypeScript', 'i-layers'),
           _projectRow('pitch', 'Pitch Finder', 'Flutter · Supabase', 'i-chart'),
-          _projectRow('chess', 'Chess Night', 'Godot · GDScript', 'i-star'),
+          _projectRow('procut', 'ProCutNation', 'Android · Java', 'i-clock'),
         ]),
         div(classes: 'home-block', [
           div(classes: 'home-label', [
@@ -262,11 +268,11 @@ class HeroSection extends StatelessComponent {
           div(classes: 'home-card', [
             span(classes: 'home-card-icon', [span(classes: 'i i-bolt', [])]),
             div(classes: 'home-card-copy', [
-              strong([.text('Pitch Finder')]),
+              strong([.text('CampusMatrix 2.0')]),
               span([
                 .text(
-                  'Real-time pitch listings on Supabase — auth, data and '
-                  'offline-friendly reads.',
+                  'Full-stack campus platform — React client, Express API '
+                  'and MongoDB.',
                 ),
               ]),
             ]),
@@ -277,7 +283,7 @@ class HeroSection extends StatelessComponent {
             span([.text('Stack')]),
           ]),
           div(classes: 'home-chips', [
-            for (final chip in const ['Flutter', 'Dart', 'Kotlin', 'Java', 'Supabase'])
+            for (final chip in const ['React', 'Node.js', 'Express', 'MongoDB', 'TypeScript'])
               span(classes: 'home-chip', [.text(chip)]),
           ]),
         ]),

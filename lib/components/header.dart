@@ -21,13 +21,16 @@ class Header extends StatelessComponent {
             span(classes: 'brand-mark', [.text('LE')]),
             span(classes: 'brand-text', [
               span(classes: 'brand-name', [.text('lakshan.dev')]),
-              span(classes: 'brand-role', [.text('Mobile application engineer')]),
+              span(classes: 'brand-role', [.text('Software Engineer')]),
             ]),
           ]),
-          nav(classes: 'nav-links', attributes: {'aria-label': 'Primary'}, [
-            for (final link in _links)
-              a(href: link.href, [.text(link.label)]),
-          ]),
+          nav(
+            classes: 'nav-links',
+            attributes: {'aria-label': 'Primary'},
+            [
+              for (final link in _links) a(href: link.href, [.text(link.label)]),
+            ],
+          ),
           div(classes: 'nav-actions', [
             input(
               type: InputType.checkbox,

@@ -25,37 +25,51 @@ class ExperienceSection extends StatelessComponent {
         div(classes: 'timeline', [
           _entry(
             period: '2024 — Present',
-            role: 'Independent Mobile Developer',
-            company: 'Self-directed projects',
+            role: 'Full-Stack & Mobile Developer',
+            company: 'Independent projects & coursework',
             place: 'Sri Lanka — remote',
             bullets: [
               [
-                .text('Built '),
+                .text('Designed and built '),
+                strong([.text('CampusMatrix 2.0')]),
+                .text(
+                  ', a MERN-stack campus platform with a React + TypeScript '
+                  'client, an Express REST API, MongoDB schemas, JWT role-based '
+                  'auth and file uploads.',
+                ),
+              ],
+              [
+                .text('Implemented '),
+                strong([.text('real-time state synchronization')]),
+                .text(
+                  ' and offline-friendly caching in Pitch Finder, backed by a '
+                  'Supabase Postgres schema with H3 geospatial indexing.',
+                ),
+              ],
+              [
+                .text('Shipped '),
                 strong([.text('ProCutNation')]),
                 .text(
-                  ', a native Android app in Java with a Pomodoro focus timer, '
-                  'light-sensor nudges, XP and levels, a dino-pet store and '
-                  'Google Maps study spots.',
+                  ', a native Android app in Java that integrates hardware light '
+                  'sensors, background services and the Google Maps API.',
                 ),
               ],
               [
-                .text('Building '),
-                strong([.text('Pitch Finder')]),
                 .text(
-                  ', a cross-platform Flutter app using Supabase for both '
-                  'authentication and data.',
+                  'Automated repetitive development and system tasks with ',
                 ),
-              ],
-              [
-                .text('Building '),
-                strong([.text('Chess Night')]),
-                .text(
-                  ', a real-time multiplayer chess game with Godot Engine and '
-                  'GDScript.',
-                ),
+                strong([.text('Linux/Bash scripts')]),
+                .text(', and documented APIs and data models for each project.'),
               ],
             ],
-            tags: const ['Java', 'Flutter', 'Supabase', 'Godot', 'Git'],
+            tags: const [
+              'React',
+              'TypeScript',
+              'Node.js',
+              'Express',
+              'MongoDB',
+              'Flutter',
+            ],
           ),
           _entry(
             period: '2022 — 2028 (expected)',
@@ -66,30 +80,32 @@ class ExperienceSection extends StatelessComponent {
               [
                 .text(
                   'Coursework across data structures and algorithms, '
-                  'object-oriented programming, databases and software '
-                  'engineering practice.',
+                  'object-oriented programming, relational and NoSQL databases, '
+                  'operating systems and software engineering practice.',
+                ),
+              ],
+              [
+                .text('Solved '),
+                strong([.text('100+ DSA problems')]),
+                .text(
+                  ' on LeetCode and HackerRank in Java and Python, with a focus '
+                  'on complexity analysis and algorithmic problem solving.',
                 ),
               ],
               [
                 .text(
-                  'Practising problem solving on LeetCode and HackerRank, and '
-                  'contributing to open-source and collaborative projects.',
-                ),
-              ],
-              [
-                .text(
-                  'Strong foundation in version-control workflows with Git and '
-                  'GitHub, with a growing interest in cyber security.',
+                  'Strong Git/GitHub workflows and Linux fundamentals, with '
+                  'collaborative and open-source project experience.',
                 ),
               ],
             ],
-            tags: const ['DSA', 'OOP', 'MySQL', 'Git', 'Cyber security'],
+            tags: const ['DSA', 'OOP', 'MongoDB', 'PostgreSQL', 'Git', 'Linux'],
           ),
         ]),
         div(classes: 'kpi-strip', [
-          _kpi('03', '', 'Projects in build'),
-          _kpi('01', '', 'Native Android app'),
-          _kpi('05', '+', 'Languages written'),
+          _kpi('04', '', 'Projects built'),
+          _kpi('100', '+', 'DSA problems'),
+          _kpi('12', '+', 'REST endpoints'),
           _kpi('2028', '', 'BSc SE expected'),
         ]),
       ]),

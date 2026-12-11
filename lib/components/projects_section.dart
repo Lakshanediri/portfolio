@@ -12,21 +12,22 @@ class ProjectsSection extends StatelessComponent {
       div(classes: 'wrap', [
         div(classes: 'section-head', [
           div([
-            p(classes: 'eyebrow', [.text('Selected projects')]),
+            p(classes: 'eyebrow', [.text('Selected work')]),
             h2([
               .text('Featured '),
-              em([.text('mobile')]),
+              em([.text('engineering')]),
               .text(' projects'),
             ]),
           ]),
           span(classes: 'verified-pill', [
             span(classes: 'i i-check', []),
-            .text('Academic builds & work in progress'),
+            .text('Full-stack · backend · mobile'),
           ]),
         ]),
         div(classes: 'feature-grid', [
-          _procutCard(),
+          _campusMatrixCard(),
           _pitchFinderCard(),
+          _procutCard(),
         ]),
         div(classes: 'compact-grid', [
           for (final project in _compactProjects) _compactCard(project),
@@ -35,46 +36,64 @@ class ProjectsSection extends StatelessComponent {
     ]);
   }
 
-  static Component _procutCard() {
-    return article(classes: 'feature', [
+  static Component _campusMatrixCard() {
+    return article(classes: 'feature feature--spotlight', [
       _featureTop(
-        icon: 'i-clock',
-        title: 'ProCutNation',
-        subtitle: 'Android focus & productivity app',
-        badges: const [('Java', false), ('Android', false), ('University', true)],
+        icon: 'i-layers',
+        title: 'CampusMatrix 2.0',
+        subtitle: 'Full-stack campus platform · MERN',
+        badges: const [('Featured', true), ('TypeScript', false), ('MongoDB', false)],
       ),
       div(classes: 'app-preview', [
         span(classes: 'scan', attributes: {'aria-hidden': 'true'}, const []),
-        span(classes: 'preview-tag', [.text('ProCutNation · focus')]),
-        span(classes: 'preview-status', [.text('Timer on')]),
-        div(classes: 'vault', attributes: {'aria-hidden': 'true'}, [
-          span(classes: 'ring r1', []),
-          span(classes: 'ring r2', []),
-          span(classes: 'ring r3', []),
-          span(classes: 'core', [span(classes: 'i i-clock', [])]),
-          span(classes: 'keychip a', [
-            span(classes: 'i i-check', []),
-            .text('Light sensor'),
-          ]),
-          span(classes: 'keychip b', [.text('XP · Levels')]),
-        ]),
+        span(classes: 'preview-tag', [.text('CampusMatrix · dashboard')]),
+        span(classes: 'preview-status', [.text('API live')]),
+        div(
+          classes: 'dash',
+          attributes: {'aria-hidden': 'true'},
+          [
+            div(classes: 'dash-window', [
+              div(classes: 'dash-top', [
+                span(classes: 'dash-dots', [
+                  for (var i = 0; i < 3; i++) span([]),
+                ]),
+                span(classes: 'dash-url', [.text('/admin/overview')]),
+              ]),
+              div(classes: 'dash-cols', [
+                div(classes: 'dash-side', [
+                  for (var i = 0; i < 5; i++) span([]),
+                ]),
+                div(classes: 'dash-main', [
+                  div(classes: 'dash-kpis', [
+                    _dashKpi('Students', '1.2k'),
+                    _dashKpi('Courses', '48'),
+                    _dashKpi('Files', '312'),
+                  ]),
+                  div(classes: 'dash-chart', [
+                    for (var i = 0; i < 7; i++) span([]),
+                  ]),
+                ]),
+              ]),
+            ]),
+          ],
+        ),
       ]),
       p(classes: 'feature-copy', [
-        .text('A native Android app that helps students beat procrastination: a '),
-        strong([.text('Pomodoro timer')]),
+        .text('A full-stack campus platform built on the '),
+        strong([.text('MERN stack')]),
         .text(
-          ' that pauses when a notification arrives or the phone is picked up, '
-          'a light-sensor nudge, and XP, levels and a dino-pet store to keep '
-          'the streak alive. Google Maps surfaces quiet study spots nearby.',
+          '. A React + TypeScript client consumes an Express REST API backed by '
+          'MongoDB — with JWT role-based auth, resource and file uploads, and an '
+          'analytics dashboard for staff.',
         ),
       ]),
       div(classes: 'metrics', [
-        _metric('25 min', 'Focus blocks'),
-        _metric('05', 'Sensor & Maps features'),
-        _metric('XP', 'Levels & rewards'),
+        _metric('12+', 'REST endpoints'),
+        _metric('03', 'User roles'),
+        _metric('MERN', 'Core stack'),
       ]),
       _featureFoot(
-        tags: const ['Java', 'Android', 'Sensors', 'Google Maps'],
+        tags: const ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB'],
       ),
     ]);
   }
@@ -85,47 +104,106 @@ class ProjectsSection extends StatelessComponent {
         icon: 'i-bolt',
         iconClass: 'app-icon violet',
         title: 'Pitch Finder',
-        subtitle: 'Cross-platform app · Supabase backend',
+        subtitle: 'Cross-platform app · Supabase Postgres',
         badges: const [('Flutter', false), ('Supabase', false), ('In progress', true)],
       ),
       div(classes: 'app-preview', [
         span(classes: 'scan', attributes: {'aria-hidden': 'true'}, const []),
         span(classes: 'preview-tag', [.text('Pitch Finder · live')]),
         span(classes: 'preview-status', [.text('In sync')]),
-        div(classes: 'wallet', attributes: {'aria-hidden': 'true'}, [
-          div(classes: 'wallet-card', [
-            div(classes: 'wc-label', [.text('Matches this week')]),
-            div(classes: 'wc-balance', [.text('06')]),
-            div(classes: 'wc-row', [
-              span([.text('Colombo · 2.4 km')]),
-              span(classes: 'wc-chip', []),
+        div(
+          classes: 'wallet',
+          attributes: {'aria-hidden': 'true'},
+          [
+            div(classes: 'wallet-card', [
+              div(classes: 'wc-label', [.text('Active listings')]),
+              div(classes: 'wc-balance', [.text('156')]),
+              div(classes: 'wc-row', [
+                span([.text('Colombo · 2.4 km')]),
+                span(classes: 'wc-chip', []),
+              ]),
             ]),
-          ]),
-          div(classes: 'wallet-spark', [
-            for (var i = 0; i < 6; i++) span([]),
-          ]),
-          span(classes: 'cash-pill', [
-            span(classes: 'i i-check', []),
-            .text('Supabase live'),
-          ]),
-        ]),
+            div(classes: 'wallet-spark', [
+              for (var i = 0; i < 6; i++) span([]),
+            ]),
+            span(classes: 'cash-pill', [
+              span(classes: 'i i-check', []),
+              .text('Postgres live'),
+            ]),
+          ],
+        ),
       ]),
       p(classes: 'feature-copy', [
-        .text('A cross-platform Flutter app with '),
-        strong([.text('Supabase handling auth and data')]),
+        .text('A cross-platform Flutter app backed by '),
+        strong([.text('Supabase Postgres')]),
         .text(
-          '. Real-time listings, a clean Material 3 interface and offline-friendly '
-          'reads, with the app built end-to-end as I learn Flutter.',
+          '. Listings live in a normalised schema with row-level security, an '
+          'H3 geospatial index for fast proximity search, and offline caching '
+          'for unreliable networks.',
         ),
       ]),
       div(classes: 'metrics', [
-        _metric('Flutter', 'Cross-platform UI'),
-        _metric('Supabase', 'Auth + database'),
-        _metric('M3', 'Material 3 design'),
+        _metric('Postgres', 'Data layer'),
+        _metric('H3', 'Geospatial index'),
+        _metric('Cache', 'Offline reads'),
       ]),
       _featureFoot(
-        tags: const ['Flutter', 'Dart', 'Supabase', 'Material 3'],
+        tags: const ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'H3'],
       ),
+    ]);
+  }
+
+  static Component _procutCard() {
+    return article(classes: 'feature', [
+      _featureTop(
+        icon: 'i-clock',
+        title: 'ProCutNation',
+        subtitle: 'Native Android app · sensors & services',
+        badges: const [('Java', false), ('Android', false), ('University', true)],
+      ),
+      div(classes: 'app-preview', [
+        span(classes: 'scan', attributes: {'aria-hidden': 'true'}, const []),
+        span(classes: 'preview-tag', [.text('ProCutNation · focus')]),
+        span(classes: 'preview-status', [.text('Timer on')]),
+        div(
+          classes: 'vault',
+          attributes: {'aria-hidden': 'true'},
+          [
+            span(classes: 'ring r1', []),
+            span(classes: 'ring r2', []),
+            span(classes: 'ring r3', []),
+            span(classes: 'core', [span(classes: 'i i-clock', [])]),
+            span(classes: 'keychip a', [
+              span(classes: 'i i-check', []),
+              .text('Light sensor'),
+            ]),
+            span(classes: 'keychip b', [.text('Background task')]),
+          ],
+        ),
+      ]),
+      p(classes: 'feature-copy', [
+        .text('A native Android app that helps students beat procrastination: a '),
+        strong([.text('Pomodoro timer')]),
+        .text(
+          ' with hardware light-sensor integration, lifecycle-aware background '
+          'state, and Google Maps study spots nearby.',
+        ),
+      ]),
+      div(classes: 'metrics', [
+        _metric('Sensor', 'Hardware input'),
+        _metric('Service', 'Background state'),
+        _metric('Maps', 'Places API'),
+      ]),
+      _featureFoot(
+        tags: const ['Java', 'Android SDK', 'Sensors', 'Google Maps'],
+      ),
+    ]);
+  }
+
+  static Component _dashKpi(String label, String value) {
+    return div(classes: 'dash-kpi', [
+      b([.text(value)]),
+      span([.text(label)]),
     ]);
   }
 
@@ -143,8 +221,7 @@ class ProjectsSection extends StatelessComponent {
         p([.text(subtitle)]),
       ]),
       div(classes: 'feature-badges', [
-        for (final badge in badges)
-          span(classes: badge.$2 ? 'badge live' : 'badge', [.text(badge.$1)]),
+        for (final badge in badges) span(classes: badge.$2 ? 'badge live' : 'badge', [.text(badge.$1)]),
       ]),
     ]);
   }
@@ -171,10 +248,6 @@ class ProjectsSection extends StatelessComponent {
             .text('GitHub'),
           ],
         ),
-        a(href: 'cv.pdf', classes: 'store', attributes: {'download': ''}, [
-          span(classes: 'i i-down', []),
-          .text('CV'),
-        ]),
       ]),
     ]);
   }
@@ -206,31 +279,31 @@ class ProjectsSection extends StatelessComponent {
       icon: 'i-users',
       title: 'Chess Night',
       description:
-          'A collaborative chess game in Godot Engine with real-time multiplayer and synchronised game state.',
-      tags: ['Godot', 'GDScript', 'Multiplayer'],
+          'A real-time multiplayer chess game in Godot — board logic, turn validation and synchronised game state over the network.',
+      tags: ['Godot', 'GDScript', 'State sync'],
       href: _github,
     ),
     _CompactProject(
       icon: 'i-code',
       title: 'Portfolio Website',
       description:
-          'This site — a fully static Jaspr build with a pure-CSS theme switch and no client JavaScript required.',
-      tags: ['Jaspr', 'Dart', 'CSS'],
+          'This site — a fully static Jaspr/Dart build with a CSS theme switch, responsive layout and almost no client JavaScript.',
+      tags: ['Jaspr', 'Dart', 'Static site'],
       href: _github,
     ),
     _CompactProject(
       icon: 'i-terminal',
-      title: 'LeetCode & HackerRank',
+      title: 'Linux & Bash Automation',
       description:
-          'Practising data structures and algorithms in Java and Python, one problem at a time.',
-      tags: ['DSA', 'Java', 'Python'],
+          'Shell scripts for log parsing, backups and environment bootstrapping, used to automate day-to-day development and system tasks.',
+      tags: ['Linux', 'Bash', 'Automation'],
     ),
     _CompactProject(
       icon: 'i-spark',
-      title: 'YouTube Dev Logs',
+      title: 'LeetCode & HackerRank',
       description:
-          'Sharing mobile builds, experiments and what I learn while studying software engineering.',
-      tags: ['Video', 'Dev logs'],
+          'Practising data structures and algorithms in Java and Python — 100+ problems across arrays, graphs and dynamic programming.',
+      tags: ['DSA', 'Java', 'Python'],
     ),
   ];
 }

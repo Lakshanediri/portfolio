@@ -42,10 +42,11 @@ class ContactSection extends StatelessComponent {
       ]),
       p([
         .text(
-          "I'm a mobile application engineer and software engineering "
-          'undergraduate at the Open University of Sri Lanka. I build Android '
-          'and Flutter products end to end — from data layer to interface — '
-          'and I am always open to a good conversation or a new project.',
+          "I'm a software engineering undergraduate at the Open University of "
+          'Sri Lanka. I build full-stack web and mobile products end to end — '
+          'React interfaces, Node/Express APIs and databases, plus Android and '
+          'Flutter apps — and I am always open to a good conversation or a new '
+          'project.',
         ),
       ]),
       div(classes: 'contact-list', [
@@ -69,7 +70,7 @@ class ContactSection extends StatelessComponent {
         _info(
           icon: 'i-bolt',
           label: 'Availability',
-          value: 'Open to Flutter / Android roles',
+          value: 'Open to Software Engineering roles & internships',
         ),
       ]),
       div(classes: 'contact-socials', [
@@ -102,10 +103,15 @@ class ContactSection extends StatelessComponent {
     required String label,
     required String href,
   }) {
-    return a(href: href, classes: 'social', attributes: {'target': '_blank', 'rel': 'noopener'}, [
-      span(classes: 'i $icon', []),
-      .text(label),
-    ]);
+    return a(
+      href: href,
+      classes: 'social',
+      attributes: {'target': '_blank', 'rel': 'noopener'},
+      [
+        span(classes: 'i $icon', []),
+        .text(label),
+      ],
+    );
   }
 
   static Component _form() {
@@ -145,7 +151,7 @@ class ContactSection extends StatelessComponent {
           _field(
             label: 'Project type',
             name: 'project',
-            placeholder: 'App idea · internship · full-time role',
+            placeholder: 'Web app · internship · full-time role',
             full: true,
           ),
           div(classes: 'field full', [
@@ -176,9 +182,18 @@ class ContactSection extends StatelessComponent {
           ]),
         ]),
         div(classes: 'form-extra', [
-          div([b([.text('24h')]), span([.text('Typical reply')])]),
-          div([b([.text('CV')]), span([.text('On request')])]),
-          div([b([.text('Remote')]), span([.text('Worldwide')])]),
+          div([
+            b([.text('24h')]),
+            span([.text('Typical reply')]),
+          ]),
+          div([
+            b([.text('CV')]),
+            span([.text('On request')]),
+          ]),
+          div([
+            b([.text('Remote')]),
+            span([.text('Worldwide')]),
+          ]),
         ]),
       ],
     );

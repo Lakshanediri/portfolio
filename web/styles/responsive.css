@@ -68,6 +68,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .feature--spotlight {
+    display: flex;
+  }
+
+  .feature--spotlight .app-preview {
+    height: 186px;
+    min-height: 0;
+  }
+
   .xp {
     grid-template-columns: 30px minmax(0, 1fr);
     gap: 14px;

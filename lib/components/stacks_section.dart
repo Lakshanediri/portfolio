@@ -6,56 +6,56 @@ class StacksSection extends StatelessComponent {
 
   static const _stacks = [
     _Stack(
+      icon: 'i-code',
+      title: 'Frontend & Web',
+      subtitle: 'React & TypeScript',
+      rows: [
+        ('React & TypeScript', 'UI'),
+        ('JavaScript (ES6+)', 'Core'),
+        ('Tailwind CSS', 'Styling'),
+        ('HTML5 & CSS3', 'Markup'),
+        ('Jaspr & Dart', 'Static web'),
+      ],
+      foot: 'React · TypeScript · Tailwind',
+    ),
+    _Stack(
+      icon: 'i-db',
+      title: 'Backend, APIs & Databases',
+      subtitle: 'Node, Express & MongoDB',
+      rows: [
+        ('Node.js & Express', 'REST APIs'),
+        ('Python (FastAPI)', 'Services'),
+        ('MongoDB & Mongoose', 'NoSQL'),
+        ('PostgreSQL & MySQL', 'Relational'),
+        ('Supabase', 'Auth + DB'),
+      ],
+      foot: 'Node · Express · MongoDB · Postgres',
+    ),
+    _Stack(
       icon: 'i-phone',
-      title: 'Core mobile',
+      title: 'Mobile Development',
       subtitle: 'Flutter & Android',
       rows: [
-        ('Flutter & Dart', 'Building'),
+        ('Flutter & Dart', 'Cross-platform'),
         ('Android (Java)', 'Native'),
         ('Kotlin', 'Learning'),
-        ('Sensors & Maps', 'Used'),
-        ('Timers & gamification', 'Shipped'),
+        ('Material 3', 'Design'),
+        ('Maps & Sensors', 'Device APIs'),
       ],
-      foot: 'Flutter · Dart · Java · Kotlin',
+      foot: 'Flutter · Dart · Kotlin · Android',
     ),
     _Stack(
-      icon: 'i-cloud',
-      title: 'Backend & data',
-      subtitle: 'Supabase & Firebase',
+      icon: 'i-terminal',
+      title: 'Systems, DevOps & CS',
+      subtitle: 'Linux, Git & fundamentals',
       rows: [
-        ('Supabase', 'Auth + DB'),
-        ('Firebase Auth', 'Auth'),
-        ('MySQL', 'Coursework'),
-        ('REST & JSON', 'APIs'),
-        ('Realtime state', 'Multiplayer'),
-      ],
-      foot: 'Supabase · Firebase · MySQL',
-    ),
-    _Stack(
-      icon: 'i-code',
-      title: 'Web & tooling',
-      subtitle: 'Frontend & workflow',
-      rows: [
-        ('React & Vue', 'Frontend'),
-        ('HTML · CSS · JS/TS', 'Frontend'),
-        ('Tailwind & Bootstrap', 'UI'),
-        ('Git & GitHub', 'Daily'),
-        ('Postman & Figma', 'Workflow'),
-      ],
-      foot: 'React · Vue · Tailwind',
-    ),
-    _Stack(
-      icon: 'i-layers',
-      title: 'Foundations',
-      subtitle: 'CS & security',
-      rows: [
+        ('Linux & Bash', 'Daily'),
+        ('Git & GitHub', 'Workflow'),
+        ('Docker & VMs', 'Containers'),
         ('Data structures & algorithms', 'Practising'),
-        ('Object-oriented design', 'Solid'),
-        ('Version control workflows', 'Daily'),
-        ('Cyber security basics', 'Learning'),
-        ('LeetCode & HackerRank', 'Practice'),
+        ('OOP & design patterns', 'Solid'),
       ],
-      foot: 'DSA · OOP · Git · Security',
+      foot: 'Linux · Bash · Git · DSA',
     ),
   ];
 
@@ -73,9 +73,9 @@ class StacksSection extends StatelessComponent {
             ]),
           ]),
           p(classes: 'section-note', [
-            .text('Flutter · Android · Supabase'),
+            .text('MERN · TypeScript · Python'),
             br(),
-            .text('Git workflows · CS fundamentals'),
+            .text('Flutter · Android · CS fundamentals'),
           ]),
         ]),
         div(classes: 'stack-grid', [
@@ -83,10 +83,10 @@ class StacksSection extends StatelessComponent {
         ]),
         div(classes: 'tool-strip', [
           div(classes: 'dots', [
-            for (final tool in ['Flutter 3.x', 'Dart 3.x', 'Java · Kotlin', 'Supabase', 'Godot 4'])
+            for (final tool in ['MERN', 'TypeScript', 'Python · FastAPI', 'PostgreSQL · MongoDB', 'Flutter · Android'])
               span([.text(tool)]),
           ]),
-          span([.text('Open to Flutter / Android roles')]),
+          span([.text('Open to Software Engineering roles & internships')]),
         ]),
       ]),
     ]);

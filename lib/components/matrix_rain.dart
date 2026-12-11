@@ -59,8 +59,7 @@ class MatrixRain extends StatelessComponent {
       }
 
       final duration = 9 + random.nextDouble() * 9;
-      final left =
-          (slot + 0.5) * (100 / slots) + (random.nextDouble() - 0.5) * 1.2;
+      final left = (slot + 0.5) * (100 / slots) + (random.nextDouble() - 0.5) * 1.2;
 
       columns.add(
         _Column(

@@ -25,13 +25,13 @@ void main() {
   // Starts the app.
   runApp(
     Document(
-      title: 'Lakshan Edirisinghe — Mobile Application Engineer',
+      title: 'Lakshan Edirisinghe — Software Engineer',
       lang: 'en',
       base: siteBase,
       viewport: 'width=device-width, initial-scale=1',
       meta: {
         'description':
-            'Mobile application engineer building reliable Android and Flutter products with Java, Kotlin, Dart and Supabase. Software engineering undergraduate at the Open University of Sri Lanka.',
+            'Software engineer building full-stack web and mobile applications with the MERN stack, TypeScript and Python, alongside native Android and Flutter development. Software engineering undergraduate at the Open University of Sri Lanka.',
         'theme-color': '#eef1f7',
       },
       head: [

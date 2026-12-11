@@ -21,19 +21,19 @@ class SiteFooter extends StatelessComponent {
               span(classes: 'brand-mark', [.text('LE')]),
               span(classes: 'brand-text', [
                 span(classes: 'brand-name', [.text('lakshan.dev')]),
-                span(classes: 'brand-role', [.text('Mobile application engineer')]),
+                span(classes: 'brand-role', [.text('Software Engineer')]),
               ]),
             ]),
             p([
               .text(
-                'Software engineering undergraduate building thoughtful '
-                'Android and Flutter products — open to new opportunities '
-                'and internships.',
+                'Software engineering undergraduate building full-stack web '
+                'and mobile products — open to new opportunities and '
+                'internships.',
               ),
             ]),
             span(classes: 'status', [
               span(classes: 'pulse', []),
-              .text('Available for Flutter / Android roles'),
+              .text('Available for Software Engineering roles & internships'),
             ]),
           ]),
           _column('Navigate', [
@@ -44,10 +44,10 @@ class SiteFooter extends StatelessComponent {
             (label: 'Contact', href: '#contact', icon: null),
           ]),
           _column('Tech stack', [
-            (label: 'Flutter & Dart', href: '#skills', icon: 'i i-arrow'),
-            (label: 'Android (Java)', href: '#skills', icon: 'i i-arrow'),
-            (label: 'Kotlin', href: '#skills', icon: 'i i-arrow'),
-            (label: 'Supabase & Firebase', href: '#skills', icon: 'i i-arrow'),
+            (label: 'MERN & TypeScript', href: '#skills', icon: 'i i-arrow'),
+            (label: 'React & Tailwind CSS', href: '#skills', icon: 'i i-arrow'),
+            (label: 'Node · Express · MongoDB', href: '#skills', icon: 'i i-arrow'),
+            (label: 'Flutter & Android', href: '#skills', icon: 'i i-arrow'),
           ]),
           _column('Connect', [
             (label: 'GitHub', href: _github, icon: 'i i-external'),
@@ -57,7 +57,7 @@ class SiteFooter extends StatelessComponent {
           ]),
         ]),
         div(classes: 'footer-bottom', [
-          span([.text('© 2026 Lakshan Edirisinghe — mobile application engineer')]),
+          span([.text('© 2026 Lakshan Edirisinghe — software engineer')]),
           span(classes: 'mid', [
             .text('Built with '),
             span(classes: 'i i-spark', []),
@@ -83,9 +83,7 @@ class SiteFooter extends StatelessComponent {
           li([
             a(
               href: link.href,
-              attributes: link.href.startsWith('http')
-                  ? const {'target': '_blank', 'rel': 'noopener'}
-                  : const {},
+              attributes: link.href.startsWith('http') ? const {'target': '_blank', 'rel': 'noopener'} : const {},
               [
                 .text(link.label),
                 if (link.icon != null) span(classes: link.icon!, []),

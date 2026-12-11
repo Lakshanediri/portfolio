@@ -1,6 +1,6 @@
 # Lakshan Edirisinghe — Portfolio
 
-A dark/light portfolio for a mobile application engineer, built with
+A dark/light portfolio for a software engineer, built with
 [Jaspr](https://jaspr.site) and Dart. Rendering is fully static (server-side
 pre-rendered) — the layout, theme switch, matrix rain and most animations need
 no client-side JavaScript. The phone in the hero is a small interactive app,
