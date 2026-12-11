@@ -15,6 +15,7 @@ class HeroSection extends StatelessComponent {
     'Flutter',
   ];
   static const _github = 'https://github.com/Lakshanediri';
+  static const _campusLive = 'https://campus-matrix-project-2-0-kjm2.vercel.app';
 
   @override
   Component build(BuildContext context) {
@@ -126,16 +127,17 @@ class HeroSection extends StatelessComponent {
               title: 'CampusMatrix 2.0',
               summary:
                   'A full-stack campus platform: a React + TypeScript client, an '
-                  'Express REST API and MongoDB data models, with role-based '
-                  'dashboards for students, staff and admins.',
+                  'Express REST API and MongoDB data models, with AI study tools, '
+                  'deadlines and role-based dashboards, live on Vercel.',
               points: const [
                 'JWT authentication with role-based access for students, staff and admins',
                 'REST API and MongoDB schemas for courses, resources and file uploads',
-                'Analytics dashboard with aggregated usage data, search and filters',
+                'AI study assistant, task board and analytics dashboard',
               ],
               stack: const ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB'],
               arch: const ['React UI', 'REST API', 'MongoDB'],
-              link: _github,
+              link: _campusLive,
+              linkLabel: 'Open live site',
             ),
             _buildDetail(
               id: 'pitch',
@@ -357,6 +359,7 @@ class HeroSection extends StatelessComponent {
     required List<String> stack,
     required List<String> arch,
     required String link,
+    String linkLabel = 'View on GitHub',
   }) {
     return div(
       classes: 'app-detail',
@@ -392,7 +395,7 @@ class HeroSection extends StatelessComponent {
               href: link,
               classes: 'detail-link',
               attributes: const {'target': '_blank', 'rel': 'noopener'},
-              [.text('View on GitHub'), span(classes: 'i i-external', [])],
+              [.text(linkLabel), span(classes: 'i i-external', [])],
             ),
           ]),
         ]),

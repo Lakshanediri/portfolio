@@ -5,6 +5,7 @@ class ProjectsSection extends StatelessComponent {
   const ProjectsSection({super.key});
 
   static const _github = 'https://github.com/Lakshanediri';
+  static const _campusLive = 'https://campus-matrix-project-2-0-kjm2.vercel.app';
 
   @override
   Component build(BuildContext context) {
@@ -42,39 +43,39 @@ class ProjectsSection extends StatelessComponent {
         icon: 'i-layers',
         title: 'CampusMatrix 2.0',
         subtitle: 'Full-stack campus platform · MERN',
-        badges: const [('Featured', true), ('TypeScript', false), ('MongoDB', false)],
+        badges: const [('Live', true), ('TypeScript', false), ('MongoDB', false)],
       ),
-      div(classes: 'app-preview', [
-        span(classes: 'scan', attributes: {'aria-hidden': 'true'}, const []),
-        span(classes: 'preview-tag', [.text('CampusMatrix · dashboard')]),
-        span(classes: 'preview-status', [.text('API live')]),
-        div(
-          classes: 'dash',
-          attributes: {'aria-hidden': 'true'},
+      div(classes: 'app-preview app-preview--shots', [
+        a(
+          href: _campusLive,
+          classes: 'shot shot--main',
+          attributes: const {
+            'target': '_blank',
+            'rel': 'noopener',
+            'aria-label': 'Open the live CampusMatrix site',
+          },
           [
-            div(classes: 'dash-window', [
-              div(classes: 'dash-top', [
-                span(classes: 'dash-dots', [
-                  for (var i = 0; i < 3; i++) span([]),
-                ]),
-                span(classes: 'dash-url', [.text('/admin/overview')]),
+            div(classes: 'shot-bar', [
+              span(classes: 'shot-dots', [
+                for (var i = 0; i < 3; i++) span([]),
               ]),
-              div(classes: 'dash-cols', [
-                div(classes: 'dash-side', [
-                  for (var i = 0; i < 5; i++) span([]),
-                ]),
-                div(classes: 'dash-main', [
-                  div(classes: 'dash-kpis', [
-                    _dashKpi('Students', '1.2k'),
-                    _dashKpi('Courses', '48'),
-                    _dashKpi('Files', '312'),
-                  ]),
-                  div(classes: 'dash-chart', [
-                    for (var i = 0; i < 7; i++) span([]),
-                  ]),
-                ]),
+              span(classes: 'shot-url', [
+                .text('campus-matrix-project-2-0.vercel.app'),
               ]),
+              span(classes: 'shot-live', [.text('Live')]),
             ]),
+            img(
+              src: 'images/projects/campusmatrix-hero.webp',
+              alt:
+                  'CampusMatrix landing page in dark mode — “Your entire campus, '
+                  'in one brilliant hub.”',
+              attributes: const {
+                'width': '1140',
+                'height': '838',
+                'loading': 'lazy',
+                'decoding': 'async',
+              },
+            ),
           ],
         ),
       ]),
@@ -83,8 +84,8 @@ class ProjectsSection extends StatelessComponent {
         strong([.text('MERN stack')]),
         .text(
           '. A React + TypeScript client consumes an Express REST API backed by '
-          'MongoDB — with JWT role-based auth, resource and file uploads, and an '
-          'analytics dashboard for staff.',
+          'MongoDB — covering AI study tools, deadlines, a resource library and '
+          'role-based dashboards, with JWT auth and file uploads. Live on Vercel.',
         ),
       ]),
       div(classes: 'metrics', [
@@ -93,6 +94,7 @@ class ProjectsSection extends StatelessComponent {
         _metric('MERN', 'Core stack'),
       ]),
       _featureFoot(
+        liveUrl: _campusLive,
         tags: const ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB'],
       ),
     ]);
@@ -200,13 +202,6 @@ class ProjectsSection extends StatelessComponent {
     ]);
   }
 
-  static Component _dashKpi(String label, String value) {
-    return div(classes: 'dash-kpi', [
-      b([.text(value)]),
-      span([.text(label)]),
-    ]);
-  }
-
   static Component _featureTop({
     required String icon,
     required String title,
@@ -233,12 +228,22 @@ class ProjectsSection extends StatelessComponent {
     ]);
   }
 
-  static Component _featureFoot({required List<String> tags}) {
+  static Component _featureFoot({required List<String> tags, String? liveUrl}) {
     return div(classes: 'feature-foot', [
       div(classes: 'tag-row', [
         for (final tag in tags) span(classes: 'tag', [.text(tag)]),
       ]),
       div(classes: 'store-row', [
+        if (liveUrl != null)
+          a(
+            href: liveUrl,
+            classes: 'store store--live',
+            attributes: const {'target': '_blank', 'rel': 'noopener'},
+            [
+              span(classes: 'i i-external', []),
+              .text('Live site'),
+            ],
+          ),
         a(
           href: _github,
           classes: 'store',

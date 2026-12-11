@@ -23,7 +23,7 @@ feed still scrolls and the page reads fine).
   Python/FastAPI, PostgreSQL/MySQL, Supabase, Flutter/Dart and Android
   Java/Kotlin.
 - **Featured projects** — CampusMatrix 2.0 as the spotlight card (MERN, 12+
-  REST endpoints, JWT role-based auth) with a pure-CSS dashboard preview;
+  REST endpoints, JWT role-based auth) with a live screenshot preview;
   Pitch Finder (Supabase Postgres, H3 geospatial index, offline caching);
   ProCutNation (hardware sensors, background services, Google Maps); plus
   compact cards for Chess Night, this portfolio, Linux/Bash automation and DSA
@@ -33,6 +33,21 @@ feed still scrolls and the page reads fine).
   REST endpoints, 2028 graduation).
 - **CV** — a one-page SE/full-stack PDF at `web/cv.pdf`, linked from the hero
   and the footer.
+
+## CampusMatrix 2.0
+
+The spotlight project links to its deployed build:
+<https://campus-matrix-project-2-0-kjm2.vercel.app> (also linked from the card,
+the browser-frame preview and the phone mockup detail screen).
+
+![CampusMatrix landing page](web/images/projects/campusmatrix-hero.webp)
+
+![CampusMatrix features](web/images/projects/campusmatrix-features.webp)
+
+The screenshots live in `web/images/projects/` and are captured from the live
+site in its dark theme, so the card stays consistent with the rest of the
+portfolio. To refresh them, replace the two `.webp` files (keep the names) and
+rebuild.
 
 ## Tech stack (this site)
 
@@ -115,6 +130,7 @@ web/
   js/phone-app.js               # phone mockup: tilt, hero transition, back
   js/contact-form.js            # mailto hand-off for the contact form
   images/                       # profile photo + favicon
+  images/projects/              # CampusMatrix screenshots (webp)
   cv.pdf                        # one-page CV, linked from hero + footer
 
 assets/
@@ -137,6 +153,7 @@ or JSON layer to keep in sync. Typical edits:
 | Featured cards + dashboard preview | `projects_section.dart` (`_campusMatrixCard`, `_pitchFinderCard`, `_procutCard`) |
 | Compact project cards | `projects_section.dart` (`_compactProjects`) |
 | Timeline entries and KPI strip | `experience_section.dart` (`_entry`, `_kpi`) |
+| CampusMatrix screenshots | replace `web/images/projects/campusmatrix-hero.webp` (keep the name) |
 | CV download | replace `web/cv.pdf` (keep it one page) |
 
 The contact form is intentionally front-end only: "Send message" opens the
@@ -171,8 +188,8 @@ at desktop width and a narrow (≈500 px) viewport.
   `animation-timeline: view()` where supported, and respect
   `prefers-reduced-motion`.
 - **Project spotlight** — the first project card is a two-column
-  `.feature--spotlight` layout with a CSS-only dashboard preview; below
-  `1040px` it stacks and the preview shortens.
+  `.feature--spotlight` layout with a real screenshot in a browser frame;
+  below `1040px` it stacks and the preview shortens.
 - **Phone mockup** — a server-rendered app UI inside the hero: the feed scrolls
   natively, and `web/js/phone-app.js` adds the pointer tilt, the shared-element
   (FLIP) transition from a project thumbnail to the detail banner and the

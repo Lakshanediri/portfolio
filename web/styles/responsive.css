@@ -77,6 +77,14 @@
     min-height: 0;
   }
 
+  .app-preview--shots {
+    padding: 10px;
+  }
+
+  .shot--main {
+    height: 100%;
+  }
+
   .xp {
     grid-template-columns: 30px minmax(0, 1fr);
     gap: 14px;
