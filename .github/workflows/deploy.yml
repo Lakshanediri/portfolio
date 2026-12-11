@@ -21,10 +21,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Pinned on purpose: jaspr_builder 0.23 resolves analyzer 12, while
+      # build_web_compilers needs Dart 3.14 support through analyzer 13. On
+      # Dart 3.14 the version solver finds no compatible pair, so keep the
+      # toolchain on the version the lockfile was generated with until
+      # Jaspr ships a 3.14-compatible release.
       - name: Set up Dart
         uses: dart-lang/setup-dart@v1
         with:
-          sdk: stable
+          sdk: 3.13.7
 
       - name: Install Jaspr CLI
         run: |
